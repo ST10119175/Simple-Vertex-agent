@@ -1,0 +1,22 @@
+{
+  "name": "simple-vertex",
+  "version": "1.0.0",
+  "description": "A simple Node.js application to interact with Google Cloud Vertex AI",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [
+    "vertex-ai",
+    "google-cloud",
+    "ai",
+    "agent"
+  ],
+  "author": "Nyiko Shabangu",
+  "license": "ISC",
+  "dependencies": {
+    "@google-cloud/vertexai": "^1.1.0",
+    "dotenv": "^16.4.5"
+  }
+}
