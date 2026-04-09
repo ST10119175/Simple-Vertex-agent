@@ -16,7 +16,8 @@
   "author": "Nyiko Shabangu",
   "license": "ISC",
   "dependencies": {
+    "@google-cloud/discoveryengine": "^2.6.0",
     "@google-cloud/vertexai": "^1.1.0",
-    "dotenv": "^16.4.5"
+    "dotenv": "^16.6.1"
   }
 }
