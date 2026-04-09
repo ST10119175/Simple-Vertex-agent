@@ -1,23 +1,40 @@
 {
-  "name": "simple-vertex",
+  "name": "vertex-ai-rag-server",
   "version": "1.0.0",
-  "description": "A simple Node.js application to interact with Google Cloud Vertex AI",
-  "main": "index.js",
+  "description": "A Node.js Express server for querying Google Cloud Vertex AI data stores using RAG",
+  "main": "server.js",
   "scripts": {
-    "start": "node index.js",
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "test": "jest --verbose",
+    "test:watch": "jest --watch",
+    "test:coverage": "jest --coverage"
   },
   "keywords": [
     "vertex-ai",
     "google-cloud",
-    "ai",
-    "agent"
+    "rag",
+    "express",
+    "api"
   ],
   "author": "Nyiko Shabangu",
   "license": "ISC",
   "dependencies": {
     "@google-cloud/discoveryengine": "^2.6.0",
     "@google-cloud/vertexai": "^1.1.0",
-    "dotenv": "^16.6.1"
+    "cors": "^2.8.5",
+    "dotenv": "^16.6.1",
+    "express": "^4.21.2",
+    "helmet": "^8.1.0",
+    "morgan": "^1.10.0"
+  },
+  "devDependencies": {
+    "jest": "^29.7.0",
+    "supertest": "^7.1.0"
+  },
+  "jest": {
+    "testEnvironment": "node",
+    "testMatch": ["**/tests/**/*.test.js"],
+    "setupFiles": ["dotenv/config"]
   }
 }
