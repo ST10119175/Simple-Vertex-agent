@@ -104,6 +104,11 @@ node_modules
 
 ```bash
 gcloud auth application-default login
+
+or 
+
+& "C:\Users\user\AppData\Local\Google\Cloud SDK\google-cloud-sdk\bin\gcloud.cmd" auth application-default login
+
 ```
 
 This opens a browser window. Log in with the Google account that has access to your GCP project.

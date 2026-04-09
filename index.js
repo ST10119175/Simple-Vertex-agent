@@ -2,8 +2,8 @@ const { askAgent } = require('./src/agentService');
 require('dotenv').config();
 
 async function main() {
-  console.log('--- Vertex AI RAG Agent Test ---');
-  
+  console.log('\n\n--- Vertex AI RAG Agent Test ---\n\n');
+
   if (!process.env.PROJECT_ID || process.env.PROJECT_ID === 'your-project-id') {
     console.warn('⚠️  Please set your PROJECT_ID in the .env file.');
     return;
@@ -14,12 +14,12 @@ async function main() {
     return;
   }
 
-  const question = 'Hello! Explain what Vertex AI is in one sentence.';
+  const question = 'what is giva ';
   console.log(`Question: "${question}"`);
 
   try {
     const { answer, citations } = await askAgent(question);
-    
+
     console.log('\nAnswer:');
     console.log(answer);
 
