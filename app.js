@@ -10,6 +10,7 @@ const helmet = require('helmet');
 const morgan = require('morgan');
 const searchRoutes = require('./src/routes/searchRoutes');
 const errorHandler = require('./src/middleware/errorHandler');
+const { NotFoundError } = require('./src/utils/errors');
 
 function createApp() {
   const app = express();
@@ -18,7 +19,7 @@ function createApp() {
 
   app.use(helmet());
   app.use(cors());
-  app.use(express.json());
+  app.use(express.json({ limit: '1mb' }));
 
   // Only log requests when not running tests
   if (process.env.NODE_ENV !== 'test') {
@@ -43,11 +44,8 @@ function createApp() {
   app.use('/api', searchRoutes);
 
   /** Catch-all for undefined routes. */
-  app.use((_req, res) => {
-    res.status(404).json({
-      success: false,
-      error: 'Endpoint not found.',
-    });
+  app.use((_req, _res, next) => {
+    next(new NotFoundError('Endpoint not found.'));
   });
 
 

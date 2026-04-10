@@ -2,6 +2,7 @@
 
 const { v1beta } = require('@google-cloud/discoveryengine');
 const config = require('../config/env');
+const { BadRequestError, ExternalServiceError } = require('../utils/errors');
 
 const client = new v1beta.SearchServiceClient();
 
@@ -51,6 +52,12 @@ function getServingConfig() {
  * @returns {Promise<{ answer: string, citations: Array, resultCount: number }>}
  */
 async function search(query, options = {}) {
+  if (!query || typeof query !== 'string' || query.trim().length === 0) {
+    throw new BadRequestError('Query must be a non-empty string.', {
+      code: 'INVALID_QUERY',
+    });
+  }
+
   const { resultCount = 5, pageSize = 10 } = options;
 
   const request = {
@@ -74,9 +81,21 @@ async function search(query, options = {}) {
   };
 
   // autoPaginate must be false to access the raw response (which contains the summary)
-  const [results, , rawResponse] = await client.search(request, {
-    autoPaginate: false,
-  });
+  let results;
+  let rawResponse;
+
+  try {
+    // autoPaginate must be false to access the raw response (which contains the summary)
+    [results, , rawResponse] = await client.search(request, {
+      autoPaginate: false,
+    });
+  } catch (error) {
+    throw new ExternalServiceError('Failed to retrieve search results from Discovery Engine.', {
+      details: {
+        reason: error.message,
+      },
+    });
+  }
 
   const summary = rawResponse?.summary;
 

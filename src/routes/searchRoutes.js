@@ -2,6 +2,7 @@
 
 const { Router } = require('express');
 const { handleSearch } = require('../controllers/searchController');
+const asyncHandler = require('../middleware/asyncHandler');
 
 const router = Router();
 
@@ -14,6 +15,6 @@ const router = Router();
  *   -H "Content-Type: application/json" \
  *   -d '{"query": "what is this Buisines about"}'
  */
-router.post('/search', handleSearch);
+router.post('/search', asyncHandler(handleSearch));
 
 module.exports = router;

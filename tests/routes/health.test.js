@@ -28,6 +28,7 @@ describe('404 catch-all', () => {
 
     expect(res.status).toBe(404);
     expect(res.body.success).toBe(false);
+    expect(res.body.code).toBe('NOT_FOUND');
     expect(res.body.error).toBe('Endpoint not found.');
   });
 

@@ -116,7 +116,11 @@ AGENT_PERSONA="Acme Corp, a cloud computing company based in San Francisco"
 ### Authenticate with Google Cloud
 
 ```bash
-gcloud auth application-default login
+gcloud auth application-default login 
+
+or 
+
+& "C:\Users\user\AppData\Local\Google\Cloud SDK\google-cloud-sdk\bin\gcloud.cmd" auth application-default login
 ```
 
 ### Start the server

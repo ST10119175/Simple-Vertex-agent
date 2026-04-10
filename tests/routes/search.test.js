@@ -86,6 +86,7 @@ describe('POST /api/search', () => {
 
       expect(res.status).toBe(400);
       expect(res.body.success).toBe(false);
+      expect(res.body.code).toBe('INVALID_QUERY');
       expect(res.body.error).toContain('query');
     });
 
@@ -96,6 +97,7 @@ describe('POST /api/search', () => {
 
       expect(res.status).toBe(400);
       expect(res.body.success).toBe(false);
+      expect(res.body.code).toBe('INVALID_QUERY');
     });
 
     it('should return 400 when query is an empty string', async () => {
@@ -105,6 +107,7 @@ describe('POST /api/search', () => {
 
       expect(res.status).toBe(400);
       expect(res.body.success).toBe(false);
+      expect(res.body.code).toBe('INVALID_QUERY');
     });
 
     it('should return 400 when query is not a string', async () => {
@@ -114,6 +117,18 @@ describe('POST /api/search', () => {
 
       expect(res.status).toBe(400);
       expect(res.body.success).toBe(false);
+      expect(res.body.code).toBe('INVALID_QUERY');
+    });
+
+    it('should return 400 for malformed JSON payload', async () => {
+      const res = await request(app)
+        .post('/api/search')
+        .set('Content-Type', 'application/json')
+        .send('{"query": "hello"');
+
+      expect(res.status).toBe(400);
+      expect(res.body.success).toBe(false);
+      expect(res.body.code).toBe('INVALID_JSON');
     });
   });
 
@@ -163,7 +178,9 @@ describe('POST /api/search', () => {
 
       expect(res.status).toBe(404);
       expect(res.body.success).toBe(false);
+      expect(res.body.code).toBe('NO_ANSWER_FOUND');
       expect(res.body.error).toContain('No answer found');
+      expect(res.body.data).toBeDefined();
     });
 
     it('should return 404 when summaryText is empty', async () => {
@@ -178,21 +195,23 @@ describe('POST /api/search', () => {
 
       expect(res.status).toBe(404);
       expect(res.body.success).toBe(false);
+      expect(res.body.code).toBe('NO_ANSWER_FOUND');
     });
   });
 
   // --- Error handling --------------------------------------------------------
 
   describe('error handling', () => {
-    it('should return 500 when the API throws', async () => {
+    it('should return 502 when the API throws', async () => {
       mockSearch.mockRejectedValue(new Error('API connection failed'));
 
       const res = await request(app)
         .post('/api/search')
         .send({ query: 'test query' });
 
-      expect(res.status).toBe(500);
+      expect(res.status).toBe(502);
       expect(res.body.success).toBe(false);
+      expect(res.body.code).toBe('UPSTREAM_SERVICE_ERROR');
     });
   });
 });

@@ -26,17 +26,20 @@ describe('errorHandler middleware', () => {
 
     expect(res.status).toBe(500);
     expect(res.body.success).toBe(false);
+    expect(res.body.code).toBe('INTERNAL_ERROR');
     expect(res.body.error).toBe('Something broke');
   });
 
   it('should use the error statusCode if provided', async () => {
     const error = new Error('Not found');
     error.statusCode = 404;
+    error.code = 'NOT_FOUND';
     const app = createTestApp(error);
 
     const res = await request(app).get('/test-error');
 
     expect(res.status).toBe(404);
+    expect(res.body.code).toBe('NOT_FOUND');
     expect(res.body.error).toBe('Not found');
   });
 
@@ -57,6 +60,7 @@ describe('errorHandler middleware', () => {
     const res = await request(app).get('/test-error');
 
     expect(res.status).toBe(500);
+    expect(res.body.code).toBe('INTERNAL_ERROR');
     expect(res.body.error).toBe('An internal server error occurred.');
     expect(res.body.error).not.toContain('secret');
 
